@@ -11,11 +11,13 @@ import {
   overallAttendance,
   attendancePercent,
 } from '@/lib/data'
+import { getStudent, getSubmittedAssignmentIds } from '@/lib/session'
 
 const today = 'Tuesday'
 
-export default function DashboardPage() {
-  const pending = assignments.filter((a) => a.status === 'pending')
+export default async function DashboardPage() {
+  const [me, submittedIds] = await Promise.all([getStudent(), getSubmittedAssignmentIds()])
+  const pending = assignments.filter((a) => a.status === 'pending' && !submittedIds.includes(a.id))
   const todaysClasses = timetable[today]
     .map((slot, i) => (slot ? { ...slot, time: timeSlots[i] } : null))
     .filter((s): s is NonNullable<typeof s> => s !== null)
@@ -34,7 +36,7 @@ export default function DashboardPage() {
           <div className="flex flex-col gap-2">
             <p className="text-sm font-medium text-sidebar-foreground">Tuesday, 22 December 2026</p>
             <h1 className="text-2xl font-bold tracking-tight text-balance md:text-4xl">
-              Good morning, {student.name.split(' ')[0]}
+              Good morning, {me.name.split(' ')[0]}
             </h1>
             <p className="max-w-lg text-sm leading-relaxed text-sidebar-foreground text-pretty">
               You have {todaysClasses.length} classes today and {pending.length} assignments due this week.

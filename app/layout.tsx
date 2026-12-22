@@ -1,8 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
-import { Sidebar } from '@/components/portal/sidebar'
-import { Topbar } from '@/components/portal/topbar'
 import './globals.css'
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' })
@@ -37,13 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`bg-background ${jakarta.variable} ${jetbrains.variable}`}>
       <body className="antialiased font-sans">
-        <div className="flex min-h-dvh">
-          <Sidebar />
-          <div className="flex min-w-0 flex-1 flex-col">
-            <Topbar />
-            <main className="flex-1 px-4 py-6 md:px-8 md:py-8">{children}</main>
-          </div>
-        </div>
+        {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

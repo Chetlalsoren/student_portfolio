@@ -4,11 +4,10 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Bell, Menu, Search, X } from 'lucide-react'
 import Link from 'next/link'
-import { Brand, NavLinks, SidebarFooter } from './sidebar'
+import { Brand, NavLinks, SidebarFooter, type PortalUser } from './sidebar'
 import { navItems } from './nav-items'
-import { student } from '@/lib/data'
 
-export function Topbar() {
+export function Topbar({ user }: { user: PortalUser }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const current =
@@ -61,9 +60,9 @@ export function Topbar() {
           </Link>
           <Link href="/profile" className="flex items-center gap-2 rounded-lg p-1 pr-2 hover:bg-muted">
             <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
-              {student.initials}
+              {user.initials}
             </span>
-            <span className="hidden text-sm font-medium sm:inline">{student.name.split(' ')[0]}</span>
+            <span className="hidden text-sm font-medium sm:inline">{user.name.split(' ')[0]}</span>
           </Link>
         </div>
       </header>
@@ -91,7 +90,7 @@ export function Topbar() {
             <nav aria-label="Main" className="flex-1 overflow-y-auto">
               <NavLinks onNavigate={() => setOpen(false)} />
             </nav>
-            <SidebarFooter />
+            <SidebarFooter user={user} />
           </div>
         </div>
       )}

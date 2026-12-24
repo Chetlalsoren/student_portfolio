@@ -47,10 +47,6 @@ Start the development server:
 
 npm run dev
 
-Open your browser and visit:
-
-http://localhost:3000
-
 📂 Project Structure
 
 student-portfolio/
